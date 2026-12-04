@@ -1,0 +1,33 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+:root{--c:#E2A11A;--ink:#1d1b18;--sub:#8a857c;--line:#ece8e1;--bg:#faf8f4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:0 0 40px}
+header{background:#fff;border-bottom:3px solid var(--c);padding:18px 20px 16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;justify-content:space-between}
+.logo{background:var(--c);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 10px;border-radius:6px}
+.level{font-weight:800;font-size:15px}
+.level small{font-weight:500;color:var(--sub);margin-left:6px;font-size:12px}
+.dayrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px}
+.day{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.day span{color:var(--c)}
+.count{font-size:12px;color:var(--sub);padding-bottom:6px}
+.controls{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;border:0;border-radius:12px;padding:13px 0;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.play{background:var(--c);color:#fff}
+.repeat{flex:0 0 96px;background:#f1eee8;color:var(--sub)}
+.repeat.on{background:var(--ink);color:#fff}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .2s linear}
+ol{list-style:none;padding:10px 14px}
+li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+li .n{font-size:11px;color:var(--sub);width:34px;font-variant-numeric:tabular-nums}
+li .w{flex:1;font-size:19px;font-weight:700;letter-spacing:-.01em}
+li .ic{width:30px;height:30px;border-radius:50%;background:#f4f1eb;display:grid;place-items:center;color:var(--c);font-size:11px}
+li.now{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+li.now .ic{background:var(--c);color:#fff}
+nav{display:flex;justify-content:space-between;padding:6px 16px}
+nav a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:600;padding:10px 4px}
+nav a.off{visibility:hidden}
+footer{text-align:center;font-size:11px;color:var(--sub);margin-top:18px;letter-spacing:.04em}
+footer b{color:var(--c)}
