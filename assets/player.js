@@ -1,7 +1,7 @@
 (function () {
   var D = window.DAY, a = new Audio(D.audio), items = [].slice.call(document.querySelectorAll('li'));
   var playBtn = document.getElementById('play'), repBtn = document.getElementById('rep'), bar = document.querySelector('.bar i');
-  var stopAt = null, repeat = false, single = -1;
+  var stopAt = null, repeat = false, single = -1, PRE = 0.35; // start a little before the word so the speaker/earbuds wake up first
   a.preload = 'auto';
   function idxAt(t) { var k = -1; D.t.forEach(function (s, i) { if (t + 0.05 >= s) k = i; }); return k; }
   function mark(i) { items.forEach(function (li, j) { li.classList.toggle('now', j === i); }); }
@@ -9,7 +9,7 @@
   a.addEventListener('timeupdate', function () {
     if (a.duration) bar.style.width = (a.currentTime / a.duration * 100) + '%';
     if (stopAt !== null && a.currentTime >= stopAt) {
-      if (repeat && single >= 0) { a.currentTime = D.t[single]; return; }
+      if (repeat && single >= 0) { a.currentTime = Math.max(0, D.t[single] - PRE); return; }
       a.pause(); stopAt = null; single = -1; mark(-1); setBtn(); return;
     }
     if (single < 0) mark(idxAt(a.currentTime));
@@ -27,7 +27,7 @@
   items.forEach(function (li, i) {
     li.onclick = function () {
       single = i; stopAt = (i + 1 < D.t.length ? D.t[i + 1] : a.duration || 1e9) - 0.6;
-      a.currentTime = D.t[i]; mark(i); a.play();
+      a.currentTime = Math.max(0, D.t[i] - PRE); mark(i); a.play();
     };
   });
 })();
